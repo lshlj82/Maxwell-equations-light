@@ -95,7 +95,7 @@ dl.read dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weig
 .boxed{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel);font-size:16px}
 .boxed h3{margin:0 0 6px;font-size:17px}
 
-.mag{color:var(--magenta)}
+.mag{color:#B52AAB}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mag{color:var(--magenta)}}:root[data-theme="dark"] .mag{color:var(--magenta)}
 .bars{display:flex;flex-direction:column;gap:7px;font-size:14px}
 .bar-row{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;align-items:center}
 .bar-track{height:14px;background:var(--grid);border-radius:4px;overflow:hidden;position:relative}
@@ -279,10 +279,10 @@ ko:{
  darkAt:"어두운 무늬, m = ",gI7:"θ에 따른 가리개의 밝기",axis:"중심축",screen:"가리개",
  h8:"이중 슬릿: 간섭",
  p8:"간격이 <i>d</i>인 두 좁은 슬릿 S<sub>1</sub>, S<sub>2</sub>에서 나온 파동은 서로 다른 경로로 가리개의 점 P에 도달합니다. 가리개가 멀리 있으면 경로차는 Δ<i>L</i> = <i>d</i> sin <i>θ</i>입니다. 이것이 파장의 정수배이면 보강간섭으로 밝은 무늬(<i>d</i> sin <i>θ</i> = <i>mλ</i>), 반파장의 홀수배이면 상쇄간섭으로 어두운 무늬(<i>d</i> sin <i>θ</i> = (<i>m</i> + 1/2)<i>λ</i>)가 생깁니다. 각 슬릿에도 폭이 있으므로, 무늬 전체는 단일 슬릿 회절의 포락선 아래에 놓입니다.",
- bright:"밝은 무늬",dark:"어두운 무늬",slitD:"슬릿 간격 <i>d</i>",slitW:"슬릿 폭 <i>a</i>",scrD:"가리개까지 거리 <i>D</i>",probeY:"가리개 위의 점 P",
+ bright:"밝은 무늬",dark:"어두운 무늬",slitD:"슬릿 간격 <i>d</i>",slitW:"슬릿 폭 <i>a</i> (<i>d</i>보다 작게 제한)",scrD:"가리개까지 거리 <i>D</i>",probeY:"가리개 위의 점 P",
  rY:"P의 높이 <i>y</i>",rDL:"경로차 Δ<i>L</i> / <i>λ</i>",rFr:"P에서",rSp:"무늬 간격 ≈ <i>λD</i>/<i>d</i>",
- brightM:"밝은 무늬, m = ",darkM:"어두운 무늬, m = ",between:"무늬 사이",
- gI8:"y에 따른 가리개의 밝기",atPw:"P에 도달하는 두 파동과 그 합",envelope:"단일 슬릿 포락선"
+ brightM:"밝은 무늬, m = ",missingM:"위상은 보강이지만 어두움: 회절 극소와 겹쳐 사라진 차수, m = ",darkM:"어두운 무늬, m = ",between:"무늬 사이",
+ gI8:"y에 따른 가리개의 밝기",atPw:"P에 도달하는 두 파동과 그 합 (진폭에 단일 슬릿 인자 반영)",onCircle:"정의되지 않음: 전하가 원 위에 있음",envelope:"단일 슬릿 포락선"
 }
 };
 
@@ -290,7 +290,7 @@ const lang="ko";const L=I18N[lang];const t=k=>(L[k]??k);
 const $=s=>document.querySelector(s);const NS="http://www.w3.org/2000/svg";
 function E(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 function H(tag,attrs={},parent,html){const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;if(parent)parent.appendChild(e);return e}
-const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rmQuery=matchMedia("(prefers-reduced-motion: reduce)");let reduceMotion=rmQuery.matches;
 const MU0=4*Math.PI*1e-7,EC=1.602e-19;
 const minus=s=>String(s).replace(/-/g,"−");
 function trimP(x,sig){let s=x.toPrecision(sig);if(s.includes("e"))s=String(+s);return s}
@@ -352,17 +352,25 @@ for(let k=0;k<12;k++){const y=95+k*10;SRC1.mag.push([190,y,1]);SRC1.mag.push([25
   const sv=$("#v1");let dr=false;const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*440,(e.clientY-r.top)/r.height*300]};
   sv.addEventListener("pointerdown",e=>{dr=true;sv.setPointerCapture(e.pointerId);[G1.cx,G1.cy]=pt(e);u1()});sv.addEventListener("pointermove",e=>{if(dr){[G1.cx,G1.cy]=pt(e);u1()}});
   sv.addEventListener("pointerup",()=>dr=false);sv.addEventListener("pointercancel",()=>dr=false);})();
-function F1(x,y){const mag=S.src1==="mag";let fx=0,fy=0;const eps2=mag?16:36;  // math coords: X=x, Y=-y
+// phys=true: ideal point charges (no softening) for the flux readout; the arrows keep the softened field so they stay drawable near the charges
+function F1(x,y,phys){const mag=S.src1==="mag";let fx=0,fy=0;const eps2=mag?16:(phys?0:36);  // math coords: X=x, Y=-y
   for(const[sx,sy,q]of(mag?SRC1.mag:SRC1.ele)){const dX=x-sx,dY=-(y-sy);const r2=dX*dX+dY*dY+eps2;if(mag){fx+=q*(-dY)/r2;fy+=q*dX/r2}else{fx+=q*dX/r2;fy+=q*dY/r2}}return[fx,fy]}
 function u1(){const g=$("#v1");g.innerHTML="";const mag=S.src1==="mag";const col=mag?"var(--red)":"var(--blue)";
   for(let x=14;x<440;x+=24)for(let y=12;y<300;y+=24){const[fx,fy]=F1(x,y);const m=Math.hypot(fx,fy);if(m<1e-6)continue;const l=Math.min(11,4+Math.log10(m*400+1)*3.5);
     E("line",{x1:x,y1:y,x2:x+fx/m*l,y2:y-fy/m*l,stroke:col,"stroke-width":1.2,opacity:.5},g);E("circle",{cx:x+fx/m*l,cy:y-fy/m*l,r:1.5,fill:col,opacity:.6},g)}
   if(mag){E("rect",{x:190,y:90,width:60,height:60,fill:"var(--red)",opacity:.85},g);E("rect",{x:190,y:150,width:60,height:60,fill:"var(--blue)",opacity:.85},g);txt(g,220,126,"N",{"text-anchor":"middle",fill:"#fff","font-weight":700});txt(g,220,186,"S",{"text-anchor":"middle",fill:"#fff","font-weight":700})}
   else{E("circle",{cx:220,cy:100,r:12,fill:"var(--red)"},g);txt(g,220,105,"+",{"text-anchor":"middle",fill:"#fff","font-weight":700});E("circle",{cx:220,cy:200,r:12,fill:"var(--blue)"},g);txt(g,220,205,"−",{"text-anchor":"middle",fill:"#fff","font-weight":700})}
-  const R=S.r1,N=1440;let po=0,ne=0;for(let k=0;k<N;k++){const a=2*Math.PI*(k+.5)/N;const x=G1.cx+R*Math.cos(a),y=G1.cy-R*Math.sin(a);const[fx,fy]=F1(x,y);const v=(fx*Math.cos(a)+fy*Math.sin(a))*R*2*Math.PI/N;if(v>0)po+=v;else ne+=v;
+  // flux of the ideal field; a piece of the circle close to a charge is split further (at most 256 sub-pieces) so the sum stays accurate
+  const R=S.r1,N=1440,dA=2*Math.PI/N;const qpol=mag?[]:SRC1.ele.map(([sx,sy])=>[Math.atan2(G1.cy-sy,sx-G1.cx),Math.hypot(sx-G1.cx,sy-G1.cy)]);let po=0,ne=0,touch=false;
+  qpol.forEach(([th,rho])=>{if(Math.abs(rho-R)<0.5)touch=true});
+  for(let k=0;k<N;k++){const a=dA*(k+.5);const x=G1.cx+R*Math.cos(a),y=G1.cy-R*Math.sin(a);let dmin=Infinity;
+    qpol.forEach(([th,rho])=>{const da=Math.max(0,Math.abs(((th-a)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)-dA/2);dmin=Math.min(dmin,Math.hypot(rho-R,R*da))});
+    const m=touch?1:Math.min(256,Math.max(1,Math.ceil(32*R*dA/Math.max(dmin,1e-6))));let v=0;
+    for(let j=0;j<m;j++){const aj=dA*k+dA*(j+.5)/m;const[fx,fy]=F1(G1.cx+R*Math.cos(aj),G1.cy-R*Math.sin(aj),true);v+=(fx*Math.cos(aj)+fy*Math.sin(aj))*R*dA/m}if(v>0)po+=v;else ne+=v;
     if(k%8===0){const a1=a+2*Math.PI*8/N;E("line",{x1:x,y1:y,x2:G1.cx+R*Math.cos(a1),y2:G1.cy-R*Math.sin(a1),stroke:v>=0?"var(--blue)":"var(--red)","stroke-width":4,"stroke-linecap":"round",opacity:.9},g)}}
   E("circle",{cx:G1.cx,cy:G1.cy,r:3,fill:"var(--ink)"},g);
   const sc=1/(2*Math.PI);const ro=S.ro1;ro.o.textContent=fx(po*sc,3);ro.i.textContent=fx(ne*sc,3);ro.n.textContent=fx((po+ne)*sc,3)+(mag?"  ("+t("zeroMsg")+")":"");
+  if(!mag&&touch){ro.o.textContent=ro.i.textContent="—";ro.n.textContent=t("onCircle");return}
   if(!mag){let q=0;SRC1.ele.forEach(([sx,sy,qq])=>{if(Math.hypot(sx-G1.cx,sy-G1.cy)<R)q+=qq});ro.n.innerHTML=fx((po+ne)*sc,3)+" ≈ <i>q</i><sub>enc</sub>/<i>ε</i><sub>0</sub> = "+minus(q===0?"0":q===1?"+q":"−q").replace("+q","+<i>q</i>").replace("−q","−<i>q</i>")+"/<i>ε</i><sub>0</sub>"}}
 
 /* 2. displacement current */
@@ -390,12 +398,12 @@ function draw2(dt){D2.ch=(D2.ch+dt*0.25)%1;const g=$("#v2");g.innerHTML="";const
 
 /* 4. EM wave */
 const W4={ph:0,playing:!reduceMotion};
-(function(){const c=$("#c4");const pb=H("button",{type:"button",class:"btn",id:"play4"},c);pb.addEventListener("click",()=>{W4.playing=!W4.playing;pb.innerHTML=t(W4.playing?"pause":"play")});
+(function(){const c=$("#c4");const pb=H("button",{type:"button",class:"btn",id:"play4"},c);pb.addEventListener("click",()=>{W4.playing=!W4.playing;W4.drawn=false;pb.innerHTML=t(W4.playing?"pause":"play")});
   slider(c,{id:"lf4",key:"freqLog",min:3,max:21,step:0.05,value:14.75,fmt:v=>sci(10**v)+" Hz",on:u4});slider(c,{id:"Em4",key:"emax",min:1,max:1000,step:1,value:100,fmt:v=>v+" V/m",on:u4});
   S.ro4=readout(c,[["band","rBand"],["lam","rLam"],["w","rW"],["k","rK"],["bm","rBm"]]);H("div",{class:"small","data-i18n":"notScale"},c);})();
 function u4(){const f=10**S.lf4,c=2.998e8,lam=c/f;const ro=S.ro4;const B=[1e-11,1e-8,380e-9,750e-9,1e-3,1,Infinity];const bi=B.findIndex(v=>lam<v);
   let chip="";if(bi===3){chip=`<span class="chip" style="background:${rgbStr(wlRGB(lam*1e9))}"></span>`}ro.band.innerHTML=L.bands[bi]+chip;ro.lam.textContent=si(lam,"m");ro.w.textContent=sci(2*Math.PI*f)+" rad/s";ro.k.textContent=sci(2*Math.PI/lam)+" rad/m";ro.bm.textContent=si(S.Em4/c,"T");}
-function draw4(dt){if(W4.playing)W4.ph+=dt*2.4;const g=$("#v4");g.innerHTML="";const x0=60,y0=140;
+function draw4(dt){if(W4.playing)W4.ph+=dt*2.4;else if(W4.drawn)return;W4.drawn=true;const g=$("#v4");g.innerHTML="";const x0=60,y0=140;
   E("line",{x1:x0,y1:y0,x2:x0,y2:30,class:"axis"},g);E("line",{x1:x0,y1:y0,x2:x0-0.55*90,y2:y0+0.42*90,class:"axis"},g);txt(g,x0-8,32,"y",{"text-anchor":"end","font-size":12,fill:"var(--muted)"});txt(g,x0-0.55*90-6,y0+0.42*90+10,"z",{"font-size":12,fill:"var(--muted)"});
   emWave(g,{x0,x1:400,y0,amp:80,lam:170,ph:W4.ph});txt(g,420,y0+4,"x",{"font-size":12,fill:"var(--muted)"});arrow(g,360,24,420,24,"var(--ink)",2.5,9);txt(g,390,16,"c",{"font-style":"italic","text-anchor":"middle"});
   const Px=330;E("line",{x1:Px,x2:Px,y1:y0-2,y2:y0+2,stroke:"var(--ink)"},g);E("circle",{cx:Px,cy:y0,r:4.5,fill:"var(--magenta)"},g);txt(g,Px+6,y0+18,"P",{"font-weight":700,fill:"var(--magenta)"});
@@ -416,8 +424,8 @@ const W5={t:0};
 function u5c(){const e=EPS0*S.em5,m=MU0*S.mm5;S.ro5c.e.textContent=sci(e,4)+" C²/(N·m²)";S.ro5c.m.textContent=sci(m,4)+" T·m/A";S.ro5c.c.textContent=sci(1/Math.sqrt(e*m),4)+" m/s"}
 function draw5(dt){W5.t+=dt;const g=$("#v5");g.innerHTML="";const u=40,x0=20,x1=420,y0=100,A=60;const lam=S.lam5*u,f=S.f5,v=lam*f;
   E("line",{x1:x0,x2:x1,y1:y0,y2:y0,class:"axis"},g);let d="";for(let x=x0;x<=x1;x+=2){d+=(d?"L":"M")+x+","+(y0-A*Math.sin(2*Math.PI*((x-x0)/lam-f*W5.t))).toFixed(1)}E("path",{d,fill:"none",stroke:"var(--blue)","stroke-width":2.5},g);
-  // crest: (x-x0)/lam - f t = 1/4 + n
-  let xc=x0+lam*(0.25+f*W5.t);const span=x1-x0;xc=x0+((xc-x0)%span+span)%span;const yc=y0-A;E("circle",{cx:xc,cy:yc,r:7,fill:"var(--magenta)"},g);arrow(g,xc,yc-16,xc+30,yc-16,"var(--magenta)",2.5,8);
+  // crest: (x-x0)/lam - f t = 1/4 + n; wrap by a whole number K of wavelengths so the marker always sits on a crest
+  const K=Math.max(1,Math.floor((x1-x0)/lam));const uc=0.25+f*W5.t;const xc=x0+lam*(((uc%K)+K)%K);const yc=y0-A;E("circle",{cx:xc,cy:yc,r:7,fill:"var(--magenta)"},g);arrow(g,xc,yc-16,xc+30,yc-16,"var(--magenta)",2.5,8);
   E("line",{x1:x0+20,x2:x0+20+lam,y1:190,y2:190,stroke:"var(--muted)"},g);txt(g,x0+20+lam/2,184,"λ",{"text-anchor":"middle","font-style":"italic",fill:"var(--muted)"});
   S.ro5.v.textContent=fx(S.lam5*S.f5,2);}
 
@@ -458,11 +466,15 @@ function u7(){const lam=S.wl7*1e-9,a=S.a7*1e-6;const s1=Math.min(1,lam/a);const 
 
 /* 8. double slit */
 (function(){const c=$("#c8");slider(c,{id:"wl8",key:"wl",min:380,max:750,step:5,value:630,fmt:v=>v+" nm",on:u8});slider(c,{id:"d8",key:"slitD",min:10,max:200,step:1,value:50,fmt:v=>v+" μm",on:u8});
-  slider(c,{id:"a8",key:"slitW",min:1,max:20,step:0.5,value:8,fmt:v=>v.toFixed(1)+" μm",on:u8});slider(c,{id:"D8",key:"scrD",min:0.5,max:3,step:0.1,value:1,fmt:v=>v.toFixed(1)+" m",on:u8});
+  S.a8el=slider(c,{id:"a8",key:"slitW",min:1,max:20,step:0.5,value:8,fmt:v=>v.toFixed(1)+" μm",on:u8});slider(c,{id:"D8",key:"scrD",min:0.5,max:3,step:0.1,value:1,fmt:v=>v.toFixed(1)+" m",on:u8});
   slider(c,{id:"p8",key:"probeY",min:-1,max:1,step:0.002,value:0.25,fmt:v=>"",on:u8});S.ro8=readout(c,[["y","rY"],["dl","rDL"],["fr","rFr"],["I","rI"],["sp","rSp"]]);})();
-function u8(){const lam=S.wl8*1e-9,d=S.d8*1e-6,a=Math.min(S.a8,S.d8)*1e-6,D=S.D8;const Y=6*lam*D/d;const y=S.p8*Y;const th=Math.atan(y/D),st=Math.sin(th);const col=wlRGB(S.wl8);
+function u8(){// two separate slits need a < d: the width slider's maximum follows d
+  const amax=Math.min(20,S.d8-0.5);if(+S.a8el.max!==amax)S.a8el.max=amax;if(S.a8>amax){S.a8el.value=amax;S.a8el.dispatchEvent(new Event("input"));return}
+  const lam=S.wl8*1e-9,d=S.d8*1e-6,a=S.a8*1e-6,D=S.D8;const Y=6*lam*D/d;const y=S.p8*Y;const th=Math.atan(y/D),st=Math.sin(th);const col=wlRGB(S.wl8);
   const Ifn=s=>Math.cos(Math.PI*d*s/lam)**2*sinc2(Math.PI*a*s/lam);const m=d*st/lam;const I=Ifn(st);
-  const ro=S.ro8;ro.y.textContent=si(y,"m");ro.dl.textContent=fx(m,2);const fr=m-Math.floor(m);ro.fr.textContent=Math.abs(m-Math.round(m))<0.04?t("brightM")+Math.abs(Math.round(m)):Math.abs(fr-0.5)<0.04?t("darkM")+Math.abs(Math.floor(m)<0?-Math.floor(m)-1:Math.floor(m)):t("between");
+  // in-phase arrival is not enough for a bright fringe: an order that falls on a diffraction minimum is missing
+  const env=sinc2(Math.PI*a*st/lam);S.amp8=Math.sqrt(env);
+  const ro=S.ro8;ro.y.textContent=si(y,"m");ro.dl.textContent=fx(m,2);const fr=m-Math.floor(m);ro.fr.textContent=Math.abs(m-Math.round(m))<0.04?t(env<0.01?"missingM":"brightM")+Math.abs(Math.round(m)):Math.abs(fr-0.5)<0.04?t("darkM")+Math.abs(Math.floor(m)<0?-Math.floor(m)-1:Math.floor(m)):t("between");
   ro.I.textContent=fx(I,3);ro.sp.textContent=si(lam*D/d,"m");
   const g=$("#v8");g.innerHTML="";const bx=130,cy=125,sx=410,dp=50;E("line",{x1:bx,x2:bx,y1:10,y2:cy-dp/2-4,stroke:"var(--ink)","stroke-width":7},g);E("line",{x1:bx,x2:bx,y1:cy-dp/2+4,y2:cy+dp/2-4,stroke:"var(--ink)","stroke-width":7},g);E("line",{x1:bx,x2:bx,y1:cy+dp/2+4,y2:240,stroke:"var(--ink)","stroke-width":7},g);
   for(const x of[30,55,80])E("line",{x1:x,x2:x,y1:40,y2:210,stroke:rgbStr(col),"stroke-width":3,opacity:.8},g);arrow(g,20,cy,110,cy,"var(--ink)",2,8);
@@ -478,7 +490,7 @@ function u8(){const lam=S.wl8*1e-9,d=S.d8*1e-6,a=Math.min(S.a8,S.d8)*1e-6,D=S.D8
   E("path",{d:de,fill:"none",stroke:"var(--muted)","stroke-dasharray":"4 4"},p);E("path",{d:dd,fill:"none",stroke:rgbStr(col),"stroke-width":2.2},p);E("circle",{cx:G.X(y*1000),cy:G.Y(I),r:6,fill:"var(--magenta)"},p);
   for(let k=0;k<200;k++){const yv=-Y+2*Y*(k+.5)/200;const s=Math.sin(Math.atan(yv/D));E("rect",{x:G.X(-yu)+k*(G.X(yu)-G.X(-yu))/200,y:180,width:(G.X(yu)-G.X(-yu))/200+0.6,height:16,fill:rgbStr(col,Math.min(1,Math.sqrt(Ifn(s))))},p)}
   S.ph8=2*Math.PI*m;}
-function draw8w(dt){const g=$("#v8w");g.innerHTML="";const ph=NOW*2,dphi=S.ph8||0;const x0=30,x1=420,lam=110,A=16;txt(g,x0,14,t("atPw"),{"font-size":12,fill:"var(--muted)"});
+function draw8w(dt){const g=$("#v8w");g.innerHTML="";const ph=NOW*2,dphi=S.ph8||0;const x0=30,x1=420,lam=110,A=16*(S.amp8??1);txt(g,x0,14,t("atPw"),{"font-size":12,fill:"var(--muted)"});
   const fns=[[40,"var(--red)",x=>Math.sin(2*Math.PI*x/lam-ph)],[40,"var(--green)",x=>Math.sin(2*Math.PI*x/lam-ph-dphi)],[92,"var(--magenta)",x=>Math.sin(2*Math.PI*x/lam-ph)+Math.sin(2*Math.PI*x/lam-ph-dphi)]];
   E("line",{x1:x0,x2:x1,y1:40,y2:40,class:"axis"},g);E("line",{x1:x0,x2:x1,y1:92,y2:92,class:"axis"},g);
   fns.forEach(([y,col,fn])=>{let d="";for(let x=0;x<=x1-x0;x+=2)d+=(d?"L":"M")+(x0+x)+","+(y-A*fn(x)).toFixed(1);E("path",{d,fill:"none",stroke:col,"stroke-width":2.2},g)});}
@@ -486,7 +498,11 @@ function draw8w(dt){const g=$("#v8w");g.innerHTML="";const ph=NOW*2,dphi=S.ph8||
 /* loop */
 function applyText(){document.querySelectorAll("[data-i18n]").forEach(el=>{el.innerHTML=t(el.dataset.i18n)});$("#play4").innerHTML=t(W4.playing?"pause":"play")}
 let last=performance.now();
-function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;NOW+=dt;anims.forEach(f=>f(dt));draw2(dt);draw4(dt);draw5(dt);draw6(dt);draw8w(dt);requestAnimationFrame(frame)}
+// only panels on screen are redrawn; a panel that comes back resumes from its own clock
+const onScr=new Map();if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>onScr.set(e.target.id,e.isIntersecting)),{rootMargin:"100px"});["hero","s2","s4","s5","s6","s8"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
+const vis=id=>onScr.get(id)!==false;
+rmQuery.addEventListener("change",e=>{reduceMotion=e.matches;W4.playing=!reduceMotion;W4.drawn=false;$("#play4").innerHTML=t(W4.playing?"pause":"play")});
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;NOW+=dt;if(vis("hero"))anims.forEach(f=>f(dt));if(vis("s2"))draw2(dt);if(vis("s4"))draw4(dt);if(vis("s5"))draw5(dt);if(vis("s6"))draw6(dt);if(vis("s8"))draw8w(dt);requestAnimationFrame(frame)}
 applyText();u1();u2();u4();u5c();u7();u8();requestAnimationFrame(frame);
 </script>
 <script>
