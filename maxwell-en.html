@@ -58,6 +58,7 @@ a{color:var(--blue)}
 h1{font-size:clamp(40px,7vw,78px);line-height:1.04;letter-spacing:-.02em;margin:0;font-weight:700;max-width:14ch}
 .hero p.sub{font-size:19px;max-width:56ch;margin:18px 0 0}
 .hero-wire{width:100%;height:auto;display:block;margin-top:34px}
+.subh{font-size:19px;margin:22px 0 4px}
 .scrawl{color:var(--blue);font-size:15px;font-weight:500;line-height:1.5;border-left:3px solid currentColor;padding:2px 0 2px 12px;max-width:52ch}
 
 /* sections */
@@ -177,6 +178,12 @@ button.theme-btn svg{width:20px; height:20px; fill:none; stroke:currentColor; st
 </section>
 
 <section id="s2"><h2><span class="n">2</span><span data-i18n="h2"></span></h2>
+  <h3 class="subh" data-i18n="h2e"></h3>
+  <div class="prose"><p data-i18n="p2e1"></p><p data-i18n="p2e2"></p></div>
+  <div class="key"><span>ℰ = <span class="frac"><span>1</span><span><i>q</i></span></span>∮ <b>F</b> · d<b>s</b></span><span>ℰ = ∮ <b>E</b> · d<b>s</b> = −<span class="frac"><span>dΦ<sub>B</sub></span><span>d<i>t</i></span></span></span><span><i>E</i> = <span class="frac"><span><i>r</i></span><span>2</span></span><span class="frac"><span>d<i>B</i></span><span>d<i>t</i></span></span> (<i>r</i> &lt; <i>R</i>)</span></div>
+  <div class="sim"><div class="viz"><svg id="v2e" viewBox="0 0 440 270" role="img" aria-label="Induced electric field around a solenoid whose magnetic field is changing"></svg><svg id="v2ep" viewBox="0 0 440 175" role="img" aria-label="Induced electric field versus distance"></svg></div><div class="controls" id="c2e"></div></div>
+  <div class="aside"><div class="scrawl" data-i18n="n2e"></div></div>
+  <h3 class="subh" data-i18n="h2b"></h3>
   <div class="prose"><p data-i18n="p2a"></p><p data-i18n="p2b"></p></div>
   <div class="key"><span>∮ <b>E</b> · d<b>s</b> = −<span class="frac"><span>dΦ<sub>B</sub></span><span>d<i>t</i></span></span></span><span>∮ <b>B</b> · d<b>s</b> = <i>μ</i><sub>0</sub><i>ε</i><sub>0</sub><span class="frac"><span>dΦ<sub>E</sub></span><span>d<i>t</i></span></span> + <i>μ</i><sub>0</sub><i>i</i><sub>enc</sub></span><span><i>i</i><sub>d</sub> = <i>ε</i><sub>0</sub><span class="frac"><span>dΦ<sub>E</sub></span><span>d<i>t</i></span></span></span></div>
   <div class="sim"><div class="viz"><svg id="v2" viewBox="0 0 440 250" role="img" aria-label="Charging capacitor with induced magnetic field"></svg><svg id="v2p" viewBox="0 0 440 175" role="img" aria-label="Induced field versus distance"></svg></div><div class="controls" id="c2"></div></div>
@@ -228,7 +235,7 @@ button.theme-btn svg{width:20px; height:20px; fill:none; stroke:currentColor; st
 <script>
 const I18N={
 en:{
- nav:["Gauss for magnetism","Induced B field","Maxwell's equations","EM waves","Wave speed","Interference","Single slit","Double slit"],
+ nav:["Gauss for magnetism", "Induced fields", "Maxwell's equations", "EM waves", "Wave speed", "Interference", "Single slit", "Double slit"],
  credit:"Created by <b>Claude Opus 5.5</b>, based on the lecture notes by <b>Sang Hoon Lee (이상훈)</b>.",
  title:"Maxwell's equations and light",
  subtitle:"An interactive tour of Maxwell's equations, electromagnetic waves, and the wave nature of light. Move any control and every number on the page is recomputed on the spot.",
@@ -239,7 +246,34 @@ en:{
  src:"Field source",magnet:"Bar magnet (B field)",charges:"+q and −q (E field)",radius:"Size of the surface",
  rOut:"Flux going out",rIn:"Flux coming in",rNet:"Net flux",rEnc:"Charge inside",units:"(relative units)",
  zeroMsg:"zero, wherever the surface is",
- h2:"Induced magnetic fields and displacement current",
+ h2e:"Induced electric fields: why ℰ = ∮<b>E</b> · d<b>s</b>",
+ p2e1:"Faraday's law first appeared as ℰ = −dΦ<sub>B</sub>/d<i>t</i>, a statement about emf. To write it as ∮<b>E</b> · d<b>s</b> = −dΦ<sub>B</sub>/d<i>t</i> takes one more step. The emf of a circuit is the work done per unit charge on a charge carried once around it, ℰ = (1/<i>q</i>)∮<b>F</b> · d<b>s</b>. Now put a copper ring, at rest, in a magnetic field that is growing. The flux through the ring changes, so a current flows. But the ring and its electrons are at rest, so there is no magnetic force <i>q</i><b>v</b> × <b>B</b>, and there is no battery. The only thing that can push a charge at rest is an electric field. So the changing magnetic field must produce an electric field <b>E</b> along the ring. Counting the work for one lap in two ways, <i>q</i>ℰ = <i>q</i>∮<b>E</b> · d<b>s</b>, so ℰ = ∮<b>E</b> · d<b>s</b>.",
+ p2e2:"The ring only gives the charges a path; the field is there with or without it. And it is unlike the electrostatic field. In electrostatics <i>V</i><sub>f</sub> − <i>V</i><sub>i</sub> = −∫<b>E</b> · d<b>s</b>, and for a closed path (f = i) this must vanish. Here ∮<b>E</b> · d<b>s</b> = −dΦ<sub>B</sub>/d<i>t</i> ≠ 0: a charge that comes back to where it started has gained energy, so no electric potential can be defined. The field lines close on themselves instead of starting and ending on charges. Outside a long solenoid there is no magnetic field at all, yet there is an electric field, because what counts is the change of flux through the loop, not <b>B</b> at the point. A longer explanation is in the <a href=\"induced_E_note.pdf\">supplementary note</a> (PDF, in Korean).",
+ dBdt:"Rate of change d<i>B</i>/d<i>t</i> inside the solenoid",
+ solR:"Solenoid radius <i>R</i>",
+ pathR:"Loop radius <i>r</i>",
+ ring2e:"Put a copper ring on the loop",
+ rFlux2e:"dΦ<sub>B</sub>/d<i>t</i> through the loop",
+ rEmf2e:"|ℰ| = |∮<b>E</b> · d<b>s</b>|",
+ rE2e:"<i>E</i> on the loop",
+ rLap2e:"Work per unit charge in one lap",
+ rV2e:"\"<i>V</i><sub>f</sub> − <i>V</i><sub>i</sub>\" after one lap",
+ ccw2e:"(counterclockwise)",
+ cw2e:"(clockwise)",
+ gE2e:"Induced E (V/m)",
+ noB2e:"no B here, but E ≠ 0",
+ solTop2e:"Solenoid, seen end-on",
+ grow2e:"growing",
+ shrink2e:"shrinking",
+ steady2e:"steady",
+ Eline2e:"Blue: E, in closed loops",
+ iccw2e:"Ring current: counterclockwise",
+ icw2e:"Ring current: clockwise",
+ laps2e:"Laps of the test charge q:",
+ lapsNote2e:"Each lap: +qℰ, so no potential",
+ n2e:"Compare the graph with the induced magnetic field of the charging capacitor below: proportional to r inside, to 1/r outside. Faraday's law and Maxwell's law of induction are mirror images of each other.",
+ h2b:"Induced magnetic fields and displacement current",
+ h2:"Induced electric and magnetic fields",
  p2a:"Faraday's law says a changing magnetic flux produces an electric field: ∮<b>E</b> · d<b>s</b> = −dΦ<sub>B</sub>/d<i>t</i>. Is the reverse true as well? It is, by symmetry: a changing electric flux produces a magnetic field, ∮<b>B</b> · d<b>s</b> = <i>μ</i><sub>0</sub><i>ε</i><sub>0</sub> dΦ<sub>E</sub>/d<i>t</i>. This is Maxwell's law of induction. Combine it with Ampère's law, ∮<b>B</b> · d<b>s</b> = <i>μ</i><sub>0</sub><i>i</i><sub>enc</sub>, and a magnetic field can be made either by a changing electric field or by a current. That combination is the Ampère–Maxwell law.",
  p2b:"The term <i>i</i><sub>d</sub> = <i>ε</i><sub>0</sub> dΦ<sub>E</sub>/d<i>t</i> can be thought of as an imaginary \"current\", called the displacement current. Between the plates of a charging capacitor no charge crosses the gap, but the electric field grows, and the displacement current there equals the current <i>i</i> in the wires. So the magnetic field continues smoothly across the gap.",
  n2:"Outside the plates (r > R), the field is μ₀i/2πr, exactly as if the wire ran straight through the gap. Inside, only the part of i<sub>d</sub> passing through the Ampère loop counts, so B grows in proportion to r.",
@@ -396,6 +430,45 @@ function draw2(dt){D2.ch=(D2.ch+dt*0.25)%1;const g=$("#v2");g.innerHTML="";const
   const b=B2(S.rr2);const s=Math.max(3,Math.min(10,b/(MU0*S.i2/(2*Math.PI*0.05))*7));dotOut(g,(xl+xr)/2,cy-rp,s,"var(--red)");crossIn(g,(xl+xr)/2,cy+rp,s,"var(--red)");
   txt(g,(xl+xr)/2+16,cy-rp/2,"r",{"font-style":"italic",fill:"var(--magenta)"});txt(g,428,240,"B: ⊙ ⊗",{"text-anchor":"end","font-size":12,fill:"var(--red)"});}
 
+/* 2′. induced electric field around a changing magnetic flux */
+const D2e={ph:0,q:0,lap:0};
+(function(){const c=$("#c2e");slider(c,{id:"db2e",key:"dBdt",min:-5,max:5,step:0.1,value:2,fmt:v=>minus(v.toFixed(1))+" T/s",on:u2e});
+  slider(c,{id:"R2e",key:"solR",min:2,max:15,step:0.5,value:8,fmt:v=>v.toFixed(1)+" cm",on:u2e});slider(c,{id:"r2e",key:"pathR",min:1,max:25,step:0.5,value:5,fmt:v=>v.toFixed(1)+" cm",on:u2e});
+  check(c,{id:"ring2e",key:"ring2e",value:true,on:()=>{}});
+  S.ro2e=readout(c,[["f","rFlux2e"],["e","rEmf2e"],["E","rE2e"],["w","rLap2e"],["v","rV2e"]]);})();
+function E2e(r){const R=S.R2e/100,d=S.db2e;r=r/100;return r<R?r/2*d:R*R/(2*r)*d}   // signed: + = counterclockwise for B into the page
+function u2e(){const R=S.R2e/100,r=S.r2e/100,d=S.db2e;const A=Math.PI*Math.min(r,R)**2;const dphi=A*d;const ro=S.ro2e;
+  ro.f.textContent=si(dphi,"Wb/s");ro.e.textContent=si(Math.abs(dphi),"V");ro.E.textContent=si(Math.abs(E2e(S.r2e)),"V/m")+(Math.abs(d)<0.05?"":" "+t(d>0?"ccw2e":"cw2e"));ro.w.textContent=si(Math.abs(dphi),"J/C");ro.v.textContent=(Math.abs(dphi)<1e-12?"0 V":si(Math.abs(dphi),"V")+" ≠ 0");
+  const p=$("#v2ep");p.innerHTML="";const Em=Math.abs(R/2*d)||1e-9;const G=graph(p,{xmin:0,xmax:25,ymin:0,ymax:Em*1.15,b:140,xt:[[0,"0"],[5,"5 cm"],[10,"10 cm"],[15,"15 cm"],[20,"20 cm"],[25,"25 cm"]],yt:[[0,"0"],[Em,si(Em,"V/m",3)]],yl:t("gE2e")});
+  E("rect",{x:G.X(0),y:24,width:G.X(S.R2e)-G.X(0),height:116,fill:"var(--red)",opacity:.08},p);
+  let dd="";for(let k=0;k<=300;k++){const rr=0.05+24.95*k/300;dd+=(k?"L":"M")+G.X(rr).toFixed(1)+","+G.Y(Math.abs(E2e(rr))).toFixed(1)}E("path",{d:dd,fill:"none",stroke:"var(--blue)","stroke-width":2.5},p);
+  E("circle",{cx:G.X(S.r2e),cy:G.Y(Math.abs(E2e(S.r2e))),r:6,fill:"var(--magenta)"},p);txt(p,G.X(S.R2e)+4,38,"R",{"font-size":12,"font-style":"italic",fill:"var(--muted)"});
+  txt(p,G.X(S.R2e)+30,60,t("noB2e"),{"font-size":11,fill:"var(--muted)"});}
+function draw2e(dt){const d=S.db2e,g=$("#v2e");g.innerHTML="";const cx=140,cy=135,k=4.6;const Rp=S.R2e*k,rp=Math.min(130,S.r2e*k);const sg=Math.sign(d);
+  D2e.ph+=dt*d*0.35;
+  // the solenoid's field region, B into the page, marks pulsing to show it is changing
+  E("circle",{cx,cy,r:Rp,fill:"var(--red)",opacity:.07},g);E("circle",{cx,cy,r:Rp,fill:"none",stroke:"var(--ink)","stroke-width":2.5},g);
+  const pul=(((D2e.ph*sg)%1)+1)%1,op=Math.abs(d)<0.05?0.8:0.35+0.6*(sg>0?pul:1-pul);const step=18;const mk=E("g",{opacity:op},g);for(let x=-Rp+9;x<=Rp;x+=step)for(let y=-Rp+9;y<=Rp;y+=step){if(x*x+y*y<(Rp-7)**2)crossIn(mk,cx+x,cy+y,5,"var(--red)")}
+  // induced E field lines: closed circles, with arrows marching around them
+  const radii=[];for(const rr of[2.5,5.5,9,13,18,24])radii.push(rr);
+  for(const rr of radii){const rpx=rr*k;if(rpx>135)continue;const Ee=Math.abs(E2e(rr)),Emx=Math.abs(S.R2e/200*d)||1;const op=Math.min(1,0.25+Ee/Emx);
+    E("circle",{cx,cy,r:rpx,fill:"none",stroke:"var(--blue)","stroke-width":1.3,opacity:op*0.6},g);
+    if(Math.abs(d)>0.05){const n=Math.max(3,Math.round(rpx/16));for(let j=0;j<n;j++){const a=2*Math.PI*j/n+D2e.ph*0.6*Ee/Emx*(9/ Math.max(rr,2));const a2=a+sg*0.25*16/rpx*2;
+      arrow(g,cx+rpx*Math.cos(a),cy-rpx*Math.sin(a),cx+rpx*Math.cos(a2),cy-rpx*Math.sin(a2),"var(--blue)",1.6,6)}}}
+  // the chosen loop, with the copper ring if wanted, and a test charge going around
+  if(S.ring2e)E("circle",{cx,cy,r:rp,fill:"none",stroke:"var(--copper)","stroke-width":5,opacity:.85},g);
+  E("circle",{cx,cy,r:rp,fill:"none",stroke:"var(--magenta)","stroke-width":2,"stroke-dasharray":"6 5"},g);
+  const Ee=E2e(S.r2e);D2e.q+=dt*Ee/(Math.abs(E2e(S.R2e))||1)*2.8;const lapNow=Math.floor(D2e.q/(2*Math.PI));
+  const qa=D2e.q;E("circle",{cx:cx+rp*Math.cos(qa),cy:cy-rp*Math.sin(qa),r:6,fill:"var(--magenta)"},g);txt(g,cx+rp*Math.cos(qa)+9,cy-rp*Math.sin(qa)-8,"q",{"font-style":"italic","font-size":13,fill:"var(--magenta)"});
+  E("line",{x1:cx,y1:cy,x2:cx+rp*Math.cos(-0.9),y2:cy-rp*Math.sin(-0.9),stroke:"var(--magenta)","stroke-width":1},g);txt(g,cx+rp*0.55*Math.cos(-0.9)+6,cy-rp*0.55*Math.sin(-0.9)+4,"r",{"font-style":"italic",fill:"var(--magenta)","font-size":13});
+  // labels
+  const x0=290;txt(g,x0,30,t("solTop2e"),{"font-size":12,fill:"var(--muted)"});
+  txt(g,x0,54,"B ⊗ "+(Math.abs(d)<0.05?t("steady2e"):t(d>0?"grow2e":"shrink2e")),{"font-size":13,fill:"var(--red)","font-weight":700});
+  txt(g,x0,80,t("Eline2e"),{"font-size":12,fill:"var(--blue)"});
+  if(S.ring2e&&Math.abs(d)>0.05)txt(g,x0,104,t(d>0?"iccw2e":"icw2e"),{"font-size":12,fill:"var(--copper)"});
+  txt(g,x0,200,t("laps2e"),{"font-size":12,fill:"var(--muted)"});txt(g,x0,222,Math.abs(lapNow)+" × "+si(Math.PI*Math.min(S.r2e,S.R2e)**2/1e4*Math.abs(d),"J/C"),{"font-size":13,fill:"var(--magenta)","font-weight":700});
+  txt(g,x0,244,t("lapsNote2e"),{"font-size":11,fill:"var(--muted)"});}
+
 /* 4. EM wave */
 const W4={ph:0,playing:!reduceMotion};
 (function(){const c=$("#c4");const pb=H("button",{type:"button",class:"btn",id:"play4"},c);pb.addEventListener("click",()=>{W4.playing=!W4.playing;W4.drawn=false;pb.innerHTML=t(W4.playing?"pause":"play")});
@@ -502,8 +575,8 @@ let last=performance.now();
 const onScr=new Map();if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>onScr.set(e.target.id,e.isIntersecting)),{rootMargin:"100px"});["hero","s2","s4","s5","s6","s8"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
 const vis=id=>onScr.get(id)!==false;
 rmQuery.addEventListener("change",e=>{reduceMotion=e.matches;W4.playing=!reduceMotion;W4.drawn=false;$("#play4").innerHTML=t(W4.playing?"pause":"play")});
-function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;NOW+=dt;if(vis("hero"))anims.forEach(f=>f(dt));if(vis("s2"))draw2(dt);if(vis("s4"))draw4(dt);if(vis("s5"))draw5(dt);if(vis("s6"))draw6(dt);if(vis("s8"))draw8w(dt);requestAnimationFrame(frame)}
-applyText();u1();u2();u4();u5c();u7();u8();requestAnimationFrame(frame);
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;NOW+=dt;if(vis("hero"))anims.forEach(f=>f(dt));if(vis("s2")){draw2(dt);draw2e(dt)}if(vis("s4"))draw4(dt);if(vis("s5"))draw5(dt);if(vis("s6"))draw6(dt);if(vis("s8"))draw8w(dt);requestAnimationFrame(frame)}
+applyText();u1();u2();u2e();u4();u5c();u7();u8();requestAnimationFrame(frame);
 </script>
 <script>
 (() => {
